@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flask-utils-cli"
+version = "0.1.0"
+description = "A Django-style startapp command for Flask projects"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Nuraen Awwal" }]
+keywords = ["flask", "cli", "scaffold", "startapp", "blueprint"]
+classifiers = [
+    "Environment :: Console",
+    "Framework :: Flask",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Code Generators",
+]
+dependencies = ["click>=8.0", "Flask>=2.3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "build>=1.0", "twine>=5.0"]
+
+[project.urls]
+Homepage = "https://github.com/awwal247/flask-utils-cli"
+Repository = "https://github.com/awwal247/flask-utils-cli"
+
+[project.scripts]
+flask-utils = "flask_utils_cli.cli:main"
+
+[project.entry-points."flask.commands"]
+startapp = "flask_utils_cli.cli:startapp"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
