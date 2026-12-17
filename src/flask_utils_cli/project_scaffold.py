@@ -55,6 +55,7 @@ import importlib
 import json
 import logging
 import os
+import re
 import sys
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
@@ -68,6 +69,14 @@ if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
 LOG_FORMAT = "%(asctime)s %(levelname)s [%(name)s] %(message)s"
+_ANSI = re.compile(r"\\x1b\\[[0-9;]*m")
+
+
+class PlainFormatter(logging.Formatter):
+    """Keep colour codes (used by the dev server) out of the log file."""
+
+    def format(self, record):
+        return _ANSI.sub("", super().format(record))
 
 
 def installed_apps():
@@ -84,6 +93,12 @@ def configure_logging(app):
         for handler in [h for h in logger.handlers if getattr(h, "_flask_utils", False)]:
             logger.removeHandler(handler)
             handler.close()
+    # Flask only prints "Running on ..." and request lines to the console when the
+    # werkzeug logger has no handler of its own, so give it one explicitly.
+    console = logging.StreamHandler()
+    console.setFormatter(logging.Formatter("%(message)s"))
+    console._flask_utils = True
+    logging.getLogger("werkzeug").addHandler(console)
     if not app.config["LOG_TO_FILE"]:
         return
     try:
@@ -95,7 +110,7 @@ def configure_logging(app):
     except OSError as exc:  # read-only filesystem, for example on serverless hosts
         app.logger.warning("File logging disabled: %s", exc)
         return
-    handler.setFormatter(logging.Formatter(LOG_FORMAT))
+    handler.setFormatter(PlainFormatter(LOG_FORMAT))
     handler.setLevel(level)
     handler._flask_utils = True
     for logger in loggers:

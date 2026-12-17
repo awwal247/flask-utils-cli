@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2
+
+- Fix the development server in generated projects: `Running on ...` and the per-request lines are printed in the terminal again (they were only written to `logs/app.log`).
+- Keep terminal colour codes out of `logs/app.log`.
+- Remove the duplicate `pytest` entry from the `dev` extra (it is now a normal dependency).
+- Ignore local virtual environments and release helper scripts in `.gitignore`.
+
 ## 0.2.1
 
 - Refresh the generated browser success page with a cream, black and orange editorial design.

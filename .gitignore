@@ -9,3 +9,6 @@ dist/
 .coverage
 htmlcov/
 .DS_Store
+testpypi-env/
+*-env/
+a.sh

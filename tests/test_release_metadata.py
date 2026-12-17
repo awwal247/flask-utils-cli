@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_release_version_is_consistent():
     pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
-    assert __version__ == "0.2.1"
-    assert re.search(r'^version\s*=\s*"0\.2\.1"$', pyproject, re.MULTILINE)
+    assert __version__ == "0.2.2"
+    assert re.search(r'^version\s*=\s*"0\.2\.2"$', pyproject, re.MULTILINE)
 
 
 def test_author_metadata_is_dev_awwal():

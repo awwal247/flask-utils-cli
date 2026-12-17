@@ -268,9 +268,15 @@ def test_follow_yields_new_complete_lines_and_survives_rotation(tmp_path):
     path.write_text("2026-01-01 10:00:00,000 INFO [a] one\n")
     flt = LevelFilter()
     _, offset = tail_logs(path, 10, flt)
+    def append(text):
+        def step():
+            with path.open("a") as fh:
+                fh.write(text)
+        return step
+
     steps = iter([
-        lambda: path.open("a").write("2026-01-01 10:00:01,000 INFO [a] two\n2026-01-01 10:00:02,0"),
-        lambda: path.open("a").write("00 INFO [a] three\n"),         # completes the partial line
+        append("2026-01-01 10:00:01,000 INFO [a] two\n2026-01-01 10:00:02,0"),
+        append("00 INFO [a] three\n"),  # completes the partial line
         lambda: path.write_text("2026-01-01 10:00:03,000 INFO [a] four\n"),  # rotated/truncated
     ])
     state = {"n": 0}
@@ -283,3 +289,20 @@ def test_follow_yields_new_complete_lines_and_survives_rotation(tmp_path):
 
     out = list(follow(path, flt, offset=offset, sleep=sleep, should_stop=lambda: state["n"] >= 4))
     assert [line.split("] ")[1] for line in out] == ["two", "three", "four"]
+
+
+def test_dev_server_console_output_survives_file_logging(project):
+    """werkzeug must keep a console handler, and the log file must stay free of colour codes."""
+    code = (
+        "import logging\n"
+        "from factory import create_app\n"
+        "create_app('development')\n"
+        "w = logging.getLogger('werkzeug')\n"
+        "print(any(type(h) is logging.StreamHandler for h in w.handlers))\n"
+        "w.info('\\x1b[31mcoloured\\x1b[0m')\n"
+    )
+    proc = subprocess.run([sys.executable, "-c", code], cwd=project, capture_output=True, text=True)
+    assert proc.returncode == 0, proc.stderr
+    assert proc.stdout.strip().splitlines()[0] == "True"
+    log = (project / "logs" / "app.log").read_text()
+    assert "coloured" in log and "\x1b" not in log
