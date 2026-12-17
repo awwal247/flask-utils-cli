@@ -51,61 +51,122 @@ INDEX_TEMPLATE = '''<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
+  <meta name="theme-color" content="#f3eee3">
+  <meta name="description" content="{name} is running. This Flask app was created with flask-utils-cli.">
   <title>{name} is ready | Flask Utils CLI</title>
   <style>
-    :root {{ color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
+    :root {{
+      color-scheme: light;
+      --paper: #f3eee3;
+      --ink: #171615;
+      --muted: #777166;
+      --orange: #ff4b1f;
+      --green: #8bd69a;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+    }}
     * {{ box-sizing: border-box; }}
-    body {{ margin: 0; min-height: 100vh; display: grid; place-items: center; overflow: hidden; color: #f8fafc; background: radial-gradient(ellipse at 50% 0%, #263b5c 0%, #101827 55%, #080d17 100%); }}
-    main {{ position: relative; z-index: 1; width: min(92vw, 680px); padding: 3.5rem 2rem; text-align: center; }}
-    .badge {{ display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .85rem; border: 1px solid #285c4b; border-radius: 999px; color: #9ae6c4; background: #12382d80; font-size: .85rem; font-weight: 650; letter-spacing: .02em; }}
-    .check {{ display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; color: #09251b; background: #86efac; font-size: .85rem; }}
-    h1 {{ margin: 1.5rem 0 .8rem; font-size: clamp(2.5rem, 8vw, 4.7rem); line-height: 1.04; letter-spacing: -.055em; }}
-    h1 span {{ color: #8bafff; }}
-    .lead {{ max-width: 490px; margin: 0 auto; color: #bac6d8; font-size: clamp(1rem, 2.5vw, 1.15rem); line-height: 1.75; }}
-    .learn {{ margin-top: 2rem; padding: 1rem 1.5rem; border: 0; border-radius: 12px; color: #101827; background: #a8c5ff; font: inherit; font-weight: 750; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; transition: transform .2s ease, background .2s ease; }}
-    .learn:hover {{ transform: translateY(-2px); background: #c3d6ff; }}
-    .learn:focus-visible {{ outline: 3px solid #fff; outline-offset: 4px; }}
-    .hint {{ margin-top: 1.25rem; color: #8292aa; font-size: .88rem; }}
-    #confetti {{ position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }}
-    @media (prefers-reduced-motion: reduce) {{ *, *::before, *::after {{ scroll-behavior: auto !important; transition: none !important; }} }}
+    body {{
+      margin: 0;
+      min-height: 100vh;
+      padding: clamp(2rem, 7vw, 5.5rem) 1.25rem;
+      color: var(--ink);
+      background: var(--paper);
+    }}
+    main {{ width: min(100%, 760px); margin: 0 auto; }}
+    .eyebrow {{
+      display: inline-block;
+      margin: 0 0 2.2rem;
+      padding: .55rem .85rem;
+      color: var(--paper);
+      background: var(--ink);
+      font: 700 .82rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }}
+    h1 {{
+      max-width: 720px;
+      margin: 0 0 1.2rem;
+      font-size: clamp(3.1rem, 10vw, 6.4rem);
+      line-height: .94;
+      letter-spacing: -.075em;
+      font-weight: 900;
+    }}
+    h1 .highlight {{
+      display: inline-block;
+      margin-top: .08em;
+      padding: .02em .13em .08em;
+      background: var(--orange);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }}
+    .intro {{
+      max-width: 590px;
+      margin: 0 0 2rem;
+      color: #514d46;
+      font-size: clamp(1rem, 2.4vw, 1.18rem);
+      line-height: 1.7;
+    }}
+    .terminal {{
+      position: relative;
+      margin: 2rem 0 2.1rem;
+      padding: 2.3rem clamp(1.1rem, 4vw, 2rem) 1.8rem;
+      color: #f4f0e8;
+      background: #151515;
+      box-shadow: 12px 12px 0 var(--orange);
+      overflow-wrap: anywhere;
+    }}
+    .dots {{ display: flex; gap: .45rem; margin: 0 0 1.45rem; }}
+    .dots i {{ width: .72rem; height: .72rem; border-radius: 50%; background: #514d46; }}
+    .terminal p {{
+      margin: .65rem 0;
+      font: 500 clamp(.88rem, 2.7vw, 1.08rem)/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }}
+    .prompt {{ color: var(--orange); font-weight: 800; }}
+    .success {{ color: var(--green); }}
+    .action {{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3.7rem;
+      margin: .25rem 0 1.1rem;
+      padding: .85rem 1.35rem;
+      border: 3px solid var(--ink);
+      color: var(--ink);
+      background: var(--orange);
+      box-shadow: 7px 7px 0 var(--ink);
+      font: 800 1rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      text-decoration: none;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }}
+    .action:hover {{ transform: translate(3px, 3px); box-shadow: 4px 4px 0 var(--ink); }}
+    .action:focus-visible {{ outline: 3px solid var(--ink); outline-offset: 5px; }}
+    .docs {{ display: block; width: fit-content; color: var(--muted); font: 700 .95rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-underline-offset: 4px; }}
+    footer {{ margin-top: 3.2rem; font: 700 .85rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
+    footer span {{ color: var(--muted); font-weight: 500; }}
+    @media (max-width: 480px) {{
+      body {{ padding-top: 2.5rem; }}
+      .eyebrow {{ margin-bottom: 1.7rem; font-size: .72rem; }}
+      .terminal {{ padding-top: 1.6rem; }}
+      .action {{ width: calc(100% - 7px); font-size: .88rem; }}
+    }}
+    @media (prefers-reduced-motion: reduce) {{ *, *::before, *::after {{ transition: none !important; }} }}
   </style>
 </head>
 <body>
-  <canvas id="confetti" aria-hidden="true"></canvas>
   <main>
-    <div class="badge"><span class="check" aria-hidden="true">✓</span> Flask app running successfully</div>
-    <h1><span>{name}</span> is ready.</h1>
-    <p class="lead">Your Flask application is up and running. Your next great idea can start here.</p>
-    <p class="hint">New to Flask? Learn how it works.</p>
-    <a class="learn" href="https://flask.palletsprojects.com/en/stable/tutorial/" target="_blank" rel="noopener noreferrer">Learn Flask <span aria-hidden="true">&nbsp;↗</span></a>
+    <p class="eyebrow">Flask Utils CLI / App created</p>
+    <h1>{name} is <span class="highlight">ready.</span></h1>
+    <p class="intro">Your Flask application is running successfully. The starter page is in place — now make it yours.</p>
+    <section class="terminal" aria-label="Application status">
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p><span class="prompt">$</span> flask-utils startapp {name}</p>
+      <p><span class="prompt">$</span> open /{name}/</p>
+      <p class="success">✓ Flask app running successfully</p>
+    </section>
+    <a class="action" href="https://flask.palletsprojects.com/en/stable/tutorial/">READ THE FLASK TUTORIAL&nbsp; ↗</a>
+    <a class="docs" href="https://flask.palletsprojects.com/en/stable/" target="_blank" rel="noopener noreferrer">flask.palletsprojects.com</a>
+    <footer>BUILT WITH FLASK-UTILS-CLI<br><span>A clean starting point for your next project.</span></footer>
   </main>
-  <script>
-    (() => {{
-      const canvas = document.getElementById("confetti");
-      const ctx = canvas.getContext("2d");
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduceMotion || !ctx) return;
-      let width = 0, height = 0, particles = [];
-      const colors = ["#8bafff", "#86efac", "#fcd34d", "#f9a8d4", "#c4b5fd", "#67e8f9"];
-      const resize = () => {{ width = canvas.width = window.innerWidth * devicePixelRatio; height = canvas.height = window.innerHeight * devicePixelRatio; ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); }};
-      const burst = () => {{
-        const count = Math.min(150, Math.max(70, Math.floor(window.innerWidth / 7)));
-        for (let i = 0; i < count; i++) {{
-          const angle = Math.random() * Math.PI * 2;
-          const speed = 3 + Math.random() * 8;
-          particles.push({{ x: window.innerWidth * (.15 + Math.random() * .7), y: window.innerHeight + 12, vx: Math.cos(angle) * speed, vy: -Math.abs(Math.sin(angle) * speed) - 5 - Math.random() * 7, gravity: .13 + Math.random() * .08, size: 4 + Math.random() * 5, rotation: Math.random() * 6, spin: (Math.random() - .5) * .22, color: colors[Math.floor(Math.random() * colors.length)], life: 100 + Math.random() * 65 }});
-        }}
-      }};
-      const frame = () => {{
-        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-        particles = particles.filter(p => p.life-- > 0 && p.y < window.innerHeight + 30);
-        for (const p of particles) {{ p.vy += p.gravity; p.x += p.vx; p.y += p.vy; p.rotation += p.spin; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rotation); ctx.fillStyle = p.color; ctx.globalAlpha = Math.min(1, p.life / 25); ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * .65); ctx.restore(); }}
-        if (particles.length) requestAnimationFrame(frame);
-      }};
-      resize(); window.addEventListener("resize", resize, {{ passive: true }}); burst(); requestAnimationFrame(frame);
-    }})();
-  </script>
 </body>
 </html>
 '''

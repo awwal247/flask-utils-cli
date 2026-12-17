@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "flask-utils-cli"
-version = "0.1.0"
-description = "A Django-style startapp command for Flask projects"
+version = "0.2.1"
+description = "Django-style project and app commands for Flask: startproject, startapp, run, test, check, logs"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
-authors = [{ name = "Nuraen Awwal" }]
+authors = [{ name = "Dev Awwal" }]
 keywords = ["flask", "cli", "scaffold", "startapp", "blueprint"]
 classifiers = [
     "Environment :: Console",
@@ -18,7 +18,7 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Topic :: Software Development :: Code Generators",
 ]
-dependencies = ["click>=8.0", "Flask>=2.3"]
+dependencies = ["click>=8.0", "Flask>=2.3", "pytest>=7.0"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0", "build>=1.0", "twine>=5.0"]
@@ -31,7 +31,14 @@ Repository = "https://github.com/awwal247/flask-utils-cli"
 flask-utils = "flask_utils_cli.cli:main"
 
 [project.entry-points."flask.commands"]
+startproject = "flask_utils_cli.cli:startproject"
 startapp = "flask_utils_cli.cli:startapp"
+listapps = "flask_utils_cli.cli:listapps"
+register = "flask_utils_cli.cli:register"
+unregister = "flask_utils_cli.cli:unregister"
+test = "flask_utils_cli.cli:test"
+check = "flask_utils_cli.cli:check"
+logs = "flask_utils_cli.cli:logs"
 
 [tool.setuptools.packages.find]
 where = ["src"]

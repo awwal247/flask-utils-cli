@@ -47,7 +47,11 @@ def test_generated_app_is_runnable_from_its_directory(tmp_path):
         response = app.test_client().get("/portal/")
         assert response.status_code == 200
         assert b"Flask app running successfully" in response.data
-        assert b"New to Flask? Learn how it works." in response.data
+        assert b"Flask Utils CLI / App created" in response.data
+        assert b"--paper: #f3eee3" in response.data
+        assert b"--orange: #ff4b1f" in response.data
+        assert b"confetti" not in response.data
+        assert b"READ THE FLASK TUTORIAL" in response.data
         assert b"https://flask.palletsprojects.com/en/stable/tutorial/" in response.data
     finally:
         sys.path.remove(str(tmp_path / "portal"))
@@ -87,7 +91,9 @@ def test_generated_success_page_contains_expected_content(tmp_path):
     write_app("landing", tmp_path)
     html = (tmp_path / "landing" / "templates" / "landing" / "index.html").read_text(encoding="utf-8")
     assert "Flask app running successfully" in html
-    assert "New to Flask? Learn how it works." in html
-    assert ">Learn Flask" in html
+    assert "Flask Utils CLI / App created" in html
+    assert "--paper: #f3eee3" in html
+    assert "--orange: #ff4b1f" in html
+    assert "READ THE FLASK TUTORIAL" in html
+    assert "confetti" not in html
     assert "https://flask.palletsprojects.com/en/stable/tutorial/" in html
-    assert "requestAnimationFrame" in html
